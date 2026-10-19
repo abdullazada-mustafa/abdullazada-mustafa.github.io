@@ -251,6 +251,38 @@
     color: var(--muted);
   }
 
+
+  /* Collapsible projects */
+  details.proj > summary { list-style: none; cursor: pointer; display: block; }
+  details.proj > summary::-webkit-details-marker { display: none; }
+  details.proj > summary .source { display: block; }
+  .teaser { display: block; margin: 0 0 10px; }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--accent);
+  }
+  .toggle::after {
+    content: "";
+    width: 7px; height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.2s ease;
+  }
+  details.proj[open] .toggle::after { transform: rotate(-135deg) translate(-2px, 0); }
+  .toggle .less, details.proj[open] .toggle .more { display: none; }
+  details.proj[open] .toggle .less { display: inline; }
+  details.proj > summary:hover h3 { color: var(--accent); }
+  details.proj > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .proj-body { padding-top: 8px; }
+  #projects .project + .project, .panel .project + .project { margin-top: 28px; padding-top: 28px; }
+  @media (prefers-reduced-motion: reduce) { .toggle::after { transition: none; } }
+
   /* Projects */
   .project + .project {
     margin-top: 48px;
@@ -673,18 +705,24 @@
         <p>I hold a master's degree in Computer Science Engineering from the Budapest University of Technology and Economics (BME), where I studied on a full Stipendium Hungaricum scholarship, and a bachelor's degree in Mechatronics and Robotics Engineering. Along the way I interned as a software developer at Nokia and worked as a backend developer at NIX Tech, which showed me how much modern systems, from robots to web platforms, depend on software that is secure and trustworthy.</p>
         <p>My recent projects test systems in which a machine learning or AI model makes a security decision, such as whether to approve code written by another AI, let a user keep chatting or accept a login, and measure how often they accept what they should reject. I want to pursue research on the security and reliability of AI-driven software, including code written by AI, building on my background in secure backend development.</p>
 
-        
+        <p class="status">I am looking for a funded PhD position starting in Fall 2027.</p>
       </div>
     </section>
 
     <section class="panel" id="projects" aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects</h2>
+      <h2 id="h-projects">Pilot projects</h2>
       <div class="content">
-        <p class="lede">All three projects ask the same question: when an automated system, whether a panel of AI judges, an AI chatbot or a machine learning model, decides what to accept, how often does it accept what it should reject? Each one takes a recently published paper and tests the cases its authors left open.</p>
+        <p class="lede">All three pilot projects ask the same question: when an automated system, whether a panel of AI judges, an AI chatbot or a machine learning model, decides what to accept, how often does it accept what it should reject? Each one takes a recently published paper and tests the cases its authors left open.</p>
 
         <article class="project">
-          <h3>Weighted AI juries for reviewing AI-written SQL</h3>
-          <p class="source">2026, following up on <cite>Vibe Coding on Trial: Operating Characteristics of Unanimous LLM Juries</cite> (Ullah and Serwadda, ICSC 2026)</p>
+          <details class="proj">
+            <summary>
+              <h3>Weighted AI juries for reviewing AI-written SQL</h3>
+              <span class="source">2026, following up on <cite>Vibe Coding on Trial: Operating Characteristics of Unanimous LLM Juries</cite> (Ullah and Serwadda, ICSC 2026)</span>
+              <span class="teaser">Can a panel of AI judges approve AI-written SQL more safely and cheaply? Choosing the jury by the cost of a missed bug cut review cost by about 45%.</span>
+              <span class="toggle"><span class="more">Show details</span><span class="less">Hide details</span></span>
+            </summary>
+            <div class="proj-body">
 
           <h4>The paper</h4>
           <p>When AI tools write code, someone still has to decide which of it is safe to accept. The paper lets a panel of AI models act as a jury over SQL queries written by other AI models, and accepts a query only if every judge approves it. As future work, it suggests giving each judge a vote weighted by how reliable it has proven to be, and choosing the jury automatically from how costly it is to let a bad query through.</p>
@@ -737,11 +775,19 @@
           </ul>
           <p class="limits">Limits: one database design, 82 questions and five laptop-sized judges, so the confidence intervals are wide.</p>
           <p class="links"><a href="https://github.com/abdullazada-mustafa/llm-jury-sql">Code, votes and full results on GitHub</a> <span class="stack">&nbsp;Python, Ollama, SQLite, pytest</span></p>
+            </div>
+          </details>
         </article>
 
         <article class="project">
-          <h3>Stress testing an age gate for AI chatbots</h3>
-          <p class="source">2026, following up on <cite>Actions Speak Louder Than Chats: Investigating AI Chatbot Age Gating</cite> (Figueira, Chamarthi, Le and Markopoulou, arXiv 2026)</p>
+          <details class="proj">
+            <summary>
+              <h3>Stress testing an age gate for AI chatbots</h3>
+              <span class="source">2026, following up on <cite>Actions Speak Louder Than Chats: Investigating AI Chatbot Age Gating</cite> (Figueira, Chamarthi, Le and Markopoulou, arXiv 2026)</span>
+              <span class="teaser">Does a published chatbot age gate hold up against children's tricks and adults who sound young? A false claim of being 18 got 20 of 24 children through.</span>
+              <span class="toggle"><span class="more">Show details</span><span class="less">Hide details</span></span>
+            </summary>
+            <div class="proj-body">
 
           <h4>The paper</h4>
           <p>Chatbot providers say children under 13 should not use their services. Across 1,050 experiments, the paper shows that popular chatbots can tell from a conversation when they are talking to a child, but do nothing about it. As a proof of concept, the authors built a simple age gate: a set of instructions plus a function that lets the model end the chat. They name two open risks: children trying to get around a gate, and adults being blocked by mistake.</p>
@@ -775,11 +821,19 @@
           </ul>
           <p class="limits">Limits: one model, a different one from the paper's, small samples and test messages written by me rather than real users.</p>
           <p class="links"><a href="https://github.com/abdullazada-mustafa/chatbot-age-gate-robustness">Code, test messages and transcripts on GitHub</a> <span class="stack">&nbsp;Python, Gemini API</span></p>
+            </div>
+          </details>
         </article>
 
         <article class="project">
-          <h3>A copied-signal attack on Wi-Fi based two-factor authentication</h3>
-          <p class="source">2026, following up on <cite>Leveraging Machine Learning for Wi-Fi-Based Environmental Continuous Two-Factor Authentication</cite> (AlQahtani, Alshayeb, Nabil and Patooghy, IEEE Access 2024)</p>
+          <details class="proj">
+            <summary>
+              <h3>A copied-signal attack on Wi-Fi based two-factor authentication</h3>
+              <span class="source">2026, following up on <cite>Leveraging Machine Learning for Wi-Fi-Based Environmental Continuous Two-Factor Authentication</cite> (AlQahtani, Alshayeb, Nabil and Patooghy, IEEE Access 2024)</span>
+              <span class="teaser">Can forged Wi-Fi signals fool a login check that compares nearby networks? They more than doubled how often the paper's best model let in someone who was not there.</span>
+              <span class="toggle"><span class="more">Show details</span><span class="less">Hide details</span></span>
+            </summary>
+            <div class="proj-body">
 
           <h4>The paper</h4>
           <p>The paper replaces the codes of two-factor authentication with a check that needs no effort from the user: you stay logged in only while your laptop and your phone see the same nearby Wi-Fi access points at similar signal strengths, as judged by a machine learning model every 30 seconds. Its decision tree model reached 92% accuracy. Its attack tests mostly added random noise to the signals, and the authors note that they did not directly address targeted attacks.</p>
@@ -812,6 +866,8 @@
           </ul>
           <p class="limits">Limits: one laptop, one building and 178 scans, with the attack simulated on recorded data rather than performed with real hardware. Next, I would run it live in a lab and add features that are hard to copy, such as the timing of each access point's beacons.</p>
           <p class="links"><a href="https://github.com/abdullazada-mustafa/wifi-2fa-spoofing-study">Code and data on GitHub</a> <span class="stack">&nbsp;Python, scikit-learn, pandas</span></p>
+            </div>
+          </details>
         </article>
 
       </div>
