@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mustafa Abdullazade</title>
-<meta name="description" content="Mustafa Abdullazade, software engineer with an M.Sc. in Computer Science Engineering. Projects, master's thesis, education and contact.">
+<meta name="description" content="Mustafa Abdullazade, M.Sc. in Computer Science Engineering, interested in software security. Projects, master's thesis, education and contact.">
 <meta property="og:title" content="Mustafa Abdullazade">
-<meta property="og:description" content="Software engineer with an M.Sc. in Computer Science Engineering.">
+<meta property="og:description" content="Software security. M.Sc. in Computer Science Engineering.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239E1F3A'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -674,7 +674,7 @@
       </div>
       <div>
         <h1>Mustafa Abdullazade</h1>
-        <p class="role">Software engineer<br>M.Sc. in Computer Science Engineering</p>
+        <p class="role">Software security<br>M.Sc. in Computer Science Engineering</p>
       </div>
     </div>
 
@@ -702,7 +702,7 @@
     <section class="panel" id="about" aria-labelledby="h-about">
       <h2 id="h-about">About</h2>
       <div class="intro">
-        <p>I hold a master's degree in Computer Science Engineering from the Budapest University of Technology and Economics (BME), where I studied on a Stipendium Hungaricum scholarship, and a bachelor's degree in Mechatronics and Robotics Engineering, taught in English in cooperation with the University of Siegen. I then worked as a full-stack developer at NIX Tech, building REST APIs, authentication and role-based access control, which showed me how much everyday software depends on getting security right.</p>
+        <p>I hold a master's degree in Computer Science Engineering from the Budapest University of Technology and Economics (BME), where I studied on a Stipendium Hungaricum scholarship, and a bachelor's degree in Mechatronics and Robotics Engineering, taught in English in cooperation with the University of Siegen. While finishing my master's, I worked as a full-stack developer at NIX Tech, building REST APIs, authentication and role-based access control, which showed me how much everyday software depends on getting security right.</p>
         <p>My research interests are in software security, including software supply chain security, finding and prioritizing vulnerabilities, and the security of robots, self-driving cars and other autonomous systems. I am also interested in AI for software security and in making security tools more reliable. My pilot projects explore that last part: each one tests a published security or safety check that relies on a machine learning or AI model, and measures how often it can be fooled.</p>
         <p class="status">I am looking for a funded PhD position starting in Fall 2027.</p>
       </div>
@@ -880,7 +880,7 @@
           <p class="source">Budapest University of Technology and Economics, 2025. Supervised by Kawthar Al&#8209;Ghourani, Department of Automation and Applied Informatics.</p>
 
           <h4>The problem</h4>
-          <p>The department runs the Automation and Applied Computer Science Workshop (AACS), where PhD students present and discuss their research. The usual tools fit it poorly: the free version of EasyChair stops at 20 submissions, and Microsoft CMT is far more than a workshop with a few dozen papers needs. My thesis was to design, build and evaluate a custom platform for events like this, with separate roles and dashboards for authors, reviewers and organizers.</p>
+          <p>The department runs the Automation and Applied Computer Science Workshop (AACS), where PhD students present and discuss their research. The usual tools fit it poorly: the free version of EasyChair stops at 20 submissions, and Microsoft CMT is far more than a workshop with a few dozen papers needs. My thesis was a custom platform for events like this, with separate roles for authors, reviewers and organizers.</p>
 
           <h4>How a paper moves through the system</h4>
           <figure class="result">
@@ -895,37 +895,16 @@
             <figcaption class="note">After the decision, authors can revise the paper based on the reviews and resubmit it, and earlier versions are kept in an archive.</figcaption>
           </figure>
 
-          <h4>Architecture</h4>
-          <p>The platform is a React and TypeScript single page app that talks to a Node.js and Express API. Instead of putting everything in one database, I stored each kind of data where it fits best:</p>
-          <dl class="parts">
-            <dt>PostgreSQL</dt>
-            <dd>The authoritative record of users, papers, reviews and decisions, where consistency matters most.</dd>
-            <dt>Google Firestore</dt>
-            <dd>Pushes live submission status to the browser, so authors see changes without refreshing.</dd>
-            <dt>AWS S3</dt>
-            <dd>Stores the papers, which are uploaded straight from the browser through short-lived signed links, so large files never pass through the server.</dd>
-          </dl>
-          <p>I wrote raw SQL with connection pooling instead of using an ORM, which let the dashboards fetch a paper together with its authors, reviews and scores in a single response.</p>
+          <h4>What I built</h4>
+          <p>I built the backend: a REST API with Node.js and Express, and a PostgreSQL database for users, papers, reviews and decisions. I wrote raw SQL with connection pooling instead of using an ORM.</p>
 
           <h4>Security</h4>
-          <p>Each layer has its own defense: parameterized queries against SQL injection, input sanitization against cross-site scripting, bcrypt password hashing, JWT-based authentication through Firebase Authentication with tokens verified on the server, and database transactions so that related records are saved together or not at all.</p>
+          <p>I used parameterized queries against SQL injection and input sanitization against cross-site scripting.</p>
 
-          <h4>Evaluation</h4>
-          <p>I load tested the platform with Apache JMeter, k6 and Artillery on a simulated conference of 2,500 users and 1,200 papers, with three reviewers per paper and a deadline rush in which 85% of submissions arrive in the final two hours.</p>
-          <figure class="result">
-            <figcaption>Results under a simulated deadline rush</figcaption>
-            <dl class="stats">
-              <div><dt>&lt; 210 ms</dt><dd>95th percentile response time with 500 users at once</dd></div>
-              <div><dt>&gt; 99.8%</dt><dd>of requests succeeded on every endpoint</dd></div>
-              <div><dt>3,150</dt><dd>requests per second at peak</dd></div>
-            </dl>
-          </figure>
-          <p>Profiling with Prometheus, Grafana and PostgreSQL query statistics showed that CPU becomes the limit at peak load, with the database connection pool filling up a little earlier, at about 2,800 requests per second. Memory stayed stable through a 24-hour stress test, and because papers go straight to S3, uploads kept scaling up to 500 users uploading at the same time.</p>
+          <h4>Testing</h4>
+          <p>I ran load tests with Apache JMeter, k6 and Artillery on a simulated conference.</p>
 
-          <h4>What the thesis examines</h4>
-          <p>Beyond building the system, the thesis studies the trade-offs of spreading data across three services, such as keeping stored files and database records in sync without a distributed transaction, and the security risks of handling user identity through two authentication mechanisms at once. Questions like these, about consistency and trust between the parts of a system, are close to what I want to study in software security.</p>
-
-          <p class="links"><span class="stack">React, TypeScript, Vite, Material UI, Node.js, Express, PostgreSQL, Google Firestore, Firebase Authentication, AWS S3, Docker, Nginx</span></p>
+          <p class="links"><span class="stack">Node.js, Express, PostgreSQL</span></p>
         </article>
       </div>
     </section>
@@ -1042,7 +1021,7 @@
     </section>
 
     <footer>
-      <p>&copy; 2026 Mustafa Abdullazade. Last updated October 2026.</p>
+      <p>&copy; 2026 Mustafa Abdullazade. Last updated December 2026.</p>
     </footer>
   </main>
 
