@@ -1,6 +1,6 @@
 # Mustafa Abdullazade
 
-Personal website of Mustafa Abdullazade, a software engineer with an M.Sc. in Computer Science Engineering from the Budapest University of Technology and Economics (BME).
+Personal website of Mustafa Abdullazade, who has an M.Sc. in Computer Science Engineering from the Budapest University of Technology and Economics (BME).
 
 **Live site:** [abdullazada-mustafa.github.io](https://abdullazada-mustafa.github.io)
 
@@ -10,7 +10,7 @@ Personal website of Mustafa Abdullazade, a software engineer with an M.Sc. in Co
 |---|---|
 | About | Background, interests and what I am looking for next |
 | Pilot projects | Three small projects that follow up on recently published papers, each with its key result |
-| Thesis | My M.Sc. thesis, a conference management system, with its architecture, security and load testing results |
+| Thesis | My M.Sc. thesis, a conference management system |
 | Education | M.Sc. at BME, B.Sc. at ASOIU, and honors and activities |
 | Experience | NIX Tech, Samsung SDI and the National Defense University |
 | Skills | Languages, frameworks, tools and testing |
