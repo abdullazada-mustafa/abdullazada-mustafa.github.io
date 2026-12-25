@@ -11,8 +11,8 @@ Personal website of Mustafa Abdullazade, a software engineer with an M.Sc. in Co
 | About | Background, interests and what I am looking for next |
 | Pilot projects | Three small projects that follow up on recently published papers, each with its key result |
 | Thesis | My M.Sc. thesis, a conference management system, with its architecture, security and load testing results |
-| Education | M.Sc. at BME and B.Sc. at ASOIU |
-| Experience | NIX Tech, Nokia and the National Defense University |
+| Education | M.Sc. at BME, B.Sc. at ASOIU, and honors and activities |
+| Experience | NIX Tech, Samsung SDI and the National Defense University |
 | Skills | Languages, frameworks, tools and testing |
 | Contact | Email, GitHub, CV, location and time zone with a live local clock |
 
